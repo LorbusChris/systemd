@@ -53,6 +53,11 @@ typedef struct DnsScope {
 
         sd_event_source *mdns_goodbye_event_source;
 
+        /* Our records that another mDNS responder sent with a short TTL, to be announced again (RFC 6762
+         * section 6.6). */
+        DnsAnswer *mdns_pending_refresh;
+        sd_event_source *mdns_refresh_event_source;
+
         RateLimit ratelimit;
 
         usec_t resend_timeout;
